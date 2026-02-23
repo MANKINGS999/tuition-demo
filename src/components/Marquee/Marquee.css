@@ -1,0 +1,57 @@
+.marquee-wrap {
+    position: relative;
+    overflow: hidden;
+    background: rgba(124, 107, 255, 0.04);
+    border-top: 1px solid rgba(124, 107, 255, 0.1);
+    border-bottom: 1px solid rgba(124, 107, 255, 0.1);
+    padding: 14px 0;
+}
+
+/* fade edges */
+.marquee-wrap::before,
+.marquee-wrap::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 140px;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.marquee-wrap::before {
+    left: 0;
+    background: linear-gradient(to right, var(--color-bg), transparent);
+}
+
+.marquee-wrap::after {
+    right: 0;
+    background: linear-gradient(to left, var(--color-bg), transparent);
+}
+
+.marquee-track {
+    display: flex;
+    gap: 0;
+    width: max-content;
+    animation: marquee 30s linear infinite;
+}
+
+.marquee-item {
+    padding: 0 2.5rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--color-text-muted);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    transition: color var(--transition-fast);
+}
+
+.marquee-item:hover {
+    color: var(--color-primary-light);
+}
+
+/* Pause on hover */
+.marquee-wrap:hover .marquee-track {
+    animation-play-state: paused;
+}
